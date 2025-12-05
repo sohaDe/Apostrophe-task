@@ -1,0 +1,88 @@
+<ion-content class="welcome-content">
+    <div class="content-overlay d-flex align-items-center justify-content-center">
+        <div class="ion-margin start-card d-flex flex-column">
+
+            <div>
+                <div class="ion-margin d-flex justify-content-between mb-0">
+                    <img class="ion-margin mx-0" style="max-width: 35%;"
+                        src="https://apostrophe.com.tr/wp-content/uploads/2020/08/output-onlinepngtools-300x76.png" />
+                    <ion-button size="small" fill="clear" style="font-size: 18px;" class="text-color">
+                        <ion-icon slot="start" name="globe-outline"></ion-icon>
+                        AR
+                    </ion-button>
+                </div>
+                <div class="text-center">
+                    <h5 class="text-white m-0">Welcome! Let’s Get You Started</h5>
+                </div>
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+                    <ion-row>
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <ion-item>
+                                <ion-input label="Full name" labelPlacement="floating" placeholder="Enter text"
+                                    formControlName="fullName"></ion-input>
+                            </ion-item>
+                            <div *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid"
+                                class="error ion-margin-horizontal">
+                                Name is required</div>
+                        </ion-col>
+
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <ion-item>
+                                <ion-input label="Email" labelPlacement="floating" placeholder="Enter Your Email"
+                                    type="email" formControlName="email"></ion-input>
+                            </ion-item>
+
+                            <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+                                class="error ion-margin-horizontal">
+                                Enter a valid email
+                            </div>
+                        </ion-col>
+
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <ion-item>
+                                <ion-input label="Password" labelPlacement="floating" placeholder="Enter Password"
+                                    type="password" formControlName="password"></ion-input>
+                            </ion-item>
+
+                            <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid"
+                                class="error ion-margin-horizontal">
+                                Password required (min 6 chars)
+                            </div>
+                        </ion-col>
+
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <ion-item>
+                                <ion-input label="Confirm Password" labelPlacement="floating" placeholder="Enter text"
+                                    type="password" formControlName="confirmPassword"></ion-input>
+                            </ion-item>
+
+                            <div *ngIf="registerForm.errors?.['mismatch'] && registerForm.get('confirmPassword')?.touched"
+                                class="error ion-margin-horizontal">
+                                Passwords do not match
+                            </div>
+                        </ion-col>
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <button nz-button fullWidth="true" nzSize="large" class="getstarted-btn" nzType="primary"
+                                nzBlock routerLink="/startpage">
+                                Register
+                            </button>
+                        </ion-col>
+                        <ion-col size="12" class="ion-padding-horizontal">
+
+                            <nz-divider nzText="OR" class="ion-text-color m-0"></nz-divider>
+                        </ion-col>
+                        <ion-col size="12" class="ion-padding-horizontal text-center ion-margin">
+
+                            <ion-text class="ion-text-color">Already have an account? <ion-text class="login-text"
+                                    (click)="login()">Log in</ion-text>
+                            </ion-text>
+                        </ion-col>
+
+                    </ion-row>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</ion-content>

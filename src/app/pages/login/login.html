@@ -1,0 +1,84 @@
+<ion-content class="welcome-content">
+    <div class="content-overlay d-flex align-items-center justify-content-center">
+        <div class="ion-margin start-card d-flex flex-column">
+
+            <div>
+                <div class="ion-margin d-flex justify-content-between mb-0">
+                    <img class="ion-margin mx-0" style="max-width: 35%;"
+                        src="https://apostrophe.com.tr/wp-content/uploads/2020/08/output-onlinepngtools-300x76.png" />
+                    <ion-button size="small" fill="clear" style="font-size: 18px;" class="text-color">
+                        <ion-icon slot="start" name="globe-outline"></ion-icon>
+                        AR
+                    </ion-button>
+                </div>
+                <div class="text-center">
+                    <h2 class="mt-4 mb-3 text-white">Sign in to your account</h2>
+                </div>
+                <div class="text-center">
+                    <h5 class="mb-2 text-white">Welcome back! Please enter your details.</h5>
+                </div>
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <ion-row>
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <ion-item>
+                                <ion-input label="Email" labelPlacement="floating" placeholder="Enter Your Email"
+                                    type="email" formControlName="email"></ion-input>
+                            </ion-item>
+                            <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+                                class="error ion-margin-horizontal">
+                                Enter a valid email
+                            </div>
+                        </ion-col>
+
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <ion-item>
+                                <ion-input label="Password" labelPlacement="floating" placeholder="Enter Password"
+                                    type="password" formControlName="password">
+                                    <ion-input-password-toggle slot="end" color="light"
+                                        class="password-toggle"></ion-input-password-toggle></ion-input>
+
+                            </ion-item>
+                            <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+                                class="error ion-margin-horizontal">
+                                Password required (min 6 chars)
+                            </div>
+                        </ion-col>
+
+                        <ion-col size="12" class="ion-padding-horizontal">
+                            <button nz-button fullWidth="true" nzSize="large" class="getstarted-btn" nzType="primary"
+                                nzBlock routerLink="/startpage">
+                                Log in
+                            </button>
+                        </ion-col>
+
+
+                    </ion-row>
+                </form>
+            </div>
+            <div class="ion-hide-md-down ion-margin btn-container">
+                <ng-content *ngTemplateOutlet="footer"></ng-content>
+            </div>
+
+
+            <ion-footer class="ion-hide-md-up">
+                <div class="ion-margin">
+                    <ng-content *ngTemplateOutlet="footer"></ng-content>
+                </div>
+            </ion-footer>
+        </div>
+    </div>
+</ion-content>
+
+
+
+<ng-template #footer>
+    <div class="ion-text-center d-flex flex-column">
+        <ion-text class="ion-footer-color">
+
+            Are you a new user?
+
+            <ion-text class="footer-text fs-6" routerLink="/register">
+                GET STARTED
+            </ion-text></ion-text>
+    </div>
+</ng-template>

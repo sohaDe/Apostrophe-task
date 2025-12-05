@@ -1,0 +1,60 @@
+<ion-content class="welcome-content">
+  <div class="content-overlay d-flex align-items-center justify-content-center">
+    <div class="ion-margin start-card d-flex flex-column">
+
+      <div>
+        <div class="ion-margin d-flex justify-content-between">
+          <img class="ion-margin mx-0" style="max-width: 35%;"
+            src="https://apostrophe.com.tr/wp-content/uploads/2020/08/output-onlinepngtools-300x76.png" />
+          <ion-button size="small" fill="clear" style="font-size: 18px;" class="text-color">
+            <ion-icon slot="start" name="globe-outline"></ion-icon>
+            AR
+          </ion-button>
+        </div>
+
+        <div>
+          <swiper-container pagination="true" pagination-clickable="true" autoplay-delay="5000"
+            autoplay-disable-on-interaction="false" autoplay-pause-on-mouse-enter="true">
+
+            <swiper-slide *ngFor="let slide of slides">
+              <div class="text-color py-0 px-3">
+                <h2 class="ion-margin-top text-color">{{ slide.title }}</h2>
+                <p class="margin-bottom">{{ slide.subTitle }}</p>
+              </div>
+            </swiper-slide>
+
+          </swiper-container>
+        </div>
+      </div>
+      <div class="ion-hide-md-down ion-margin btn-container">
+        <ng-content *ngTemplateOutlet="footer"></ng-content>
+      </div>
+
+
+      <ion-footer class="ion-hide-md-up">
+        <div class="ion-margin">
+          <ng-content *ngTemplateOutlet="footer"></ng-content>
+        </div>
+      </ion-footer>
+    </div>
+  </div>
+</ion-content>
+
+
+
+<ng-template #footer>
+  <div class="ion-text-center d-flex flex-column">
+
+
+    <button nz-button fullWidth="true" nzSize="large" class="ion-margin-horizontal getstarted-btn" nzType="primary"
+      routerLink="/register">
+      GET STARTED
+    </button>
+
+
+    <button nz-button fullWidth="true" nzType="default" nzSize="large"
+      class="ion-margin text-white bg-transparent login-btn" routerLink="/login">
+      Login
+    </button>
+  </div>
+</ng-template>
